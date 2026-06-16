@@ -8,6 +8,18 @@
 
 ---
 
+## 아키텍처
+
+2-AZ 멀티존, Public(Bastion·NLB·NAT)/Private(ALB·Web ASG·WAS ASG·RDS Multi-AZ) 분리, Route 53 + ACM(TLS), CodePipeline(CodeBuild·CodeDeploy) 연동:
+
+![AWS 3-Tier Architecture](docs/images/architecture.png)
+
+CodePipeline 흐름 — Git push → CodeBuild가 JSP 빌드 → CodeDeploy가 Tomcat 인스턴스에 배포:
+
+![CodePipeline Flow](docs/images/codepipeline-flow.png)
+
+---
+
 ## 디렉토리
 
 ```
